@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796747318998,
+      "tag": "0000_wedding_inquiries",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796747374668,
+      "tag": "0001_optional_inquiry_fields",
+      "breakpoints": true
+    }
+  ]
+}

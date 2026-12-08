@@ -16,6 +16,11 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        wedding: "bg-primary text-primary-foreground rounded-sm hover:bg-primary/90 h-12 px-6 text-[11px] font-medium",
+        heroOutline: "border border-hero-foreground/40 text-hero-foreground bg-transparent rounded-sm hover:bg-hero-foreground/10 h-12 px-6 text-[11px]",
+        heroLink: "bg-transparent text-hero-foreground hover:text-hero-foreground/80 text-[11px] p-0",
+        category: "rounded-sm border border-border bg-transparent text-muted-foreground hover:bg-secondary h-9 text-[10px] px-3",
+        categoryActive: "rounded-sm border border-primary bg-primary text-primary-foreground h-9 text-[10px] px-3",
       },
       size: {
         default: "h-9 px-4 py-2",

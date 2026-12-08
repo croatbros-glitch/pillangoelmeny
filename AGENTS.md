@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep the requested scrolling homepage at `/`, with reusable wedding sections and a separate privacy content route; this preserves one coherent inquiry journey.
+- Define visual styling in the global semantic design system and button variants; this keeps the editorial appearance consistent.
+- Submit inquiries through a validated public server function and service-only rate-limited database function; personal lead details must never be publicly readable.
+- Conversion hooks dispatch anonymous browser events only and must not include personal form data; tracking providers can attach without changing the form.
