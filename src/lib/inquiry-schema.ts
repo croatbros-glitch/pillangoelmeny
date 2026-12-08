@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-export const experienceOptions = ["Butterfly Moment", "Butterfly Show", "Premium Wedding Experience", "Photobox kombináció", "Még nem tudom"] as const;
+export const experienceOptions = ["Butterfly Moment", "Butterfly Show", "Premium Wedding Experience", "Még nem tudom"] as const;
 export const inquirySchema = z.object({
-  name: z.string().trim().min(2, "Kérjük, add meg a neved.").max(100),
+  name: z.string().trim().min(2, "Kérjük,add meg a neved.").max(100),
   email: z.string().trim().email("Kérjük, adj meg érvényes e-mail címet.").max(254).transform((value) => value.toLowerCase()),
   phone: z.string().trim().min(7, "Kérjük, adj meg érvényes telefonszámot.").max(30).regex(/^[+\d\s()\-]+$/, "Kérjük, ellenőrizd a telefonszámot."),
   weddingDate: z.string().refine((value) => value === "" || (/^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value))), "Kérjük, ellenőrizd a dátumot."),

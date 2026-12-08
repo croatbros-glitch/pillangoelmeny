@@ -49,7 +49,7 @@
 }
 @layer base {
   * { border-color: var(--border); }
-  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; zoom: 1.5; }
   body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   h1,h2,h3,h4 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
   button,a,input,select,textarea { -webkit-tap-highlight-color: transparent; }
@@ -95,6 +95,7 @@
 .experience-card { text-align:left; display:block; width:100%; height:auto; padding:0; background:transparent; border:0; border-radius:0; white-space:normal; }
 .experience-card .image-wrap { width:100%; aspect-ratio:4/5; position:relative; overflow:hidden; }
 .experience-card img { width:100%; height:100%; object-fit:cover; transition:transform .7s; }
+.experience-card video { width:100%; height:100%; object-fit:cover; }
 .experience-card:hover img { transform:scale(1.045); }
 .experience-card .image-arrow { position:absolute; right:15px; bottom:15px; width:35px; height:35px; border:1px solid var(--hero-foreground); border-radius:50%; display:grid; place-items:center; color:var(--hero-foreground); }
 .experience-card h3 { font-size:27px; margin:19px 0 6px; }
@@ -104,10 +105,6 @@
 .moments-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px 40px; }
 .moment { padding:22px 0; border-top:1px solid var(--border); }
 .moment h3 { font-size:26px; margin-bottom:12px; }
-.photobox-band { display:grid; grid-template-columns:1fr 1fr; background:var(--secondary); }
-.photobox-band img { width:100%; height:540px; object-fit:cover; }
-.photobox-content { padding:75px 13%; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
-.photobox-content h2 { font-size:49px; line-height:1.1; margin:20px 0; }
 .packages { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
 .package { position:relative; border:1px solid var(--border); padding:36px 30px; background:var(--card); border-radius:4px; display:flex; flex-direction:column; }
 .package.featured { border-color:var(--primary); background:var(--secondary); }
@@ -156,7 +153,6 @@
  .section{padding:65px 7%;} .section h2{font-size:41px;} .intro-grid,.faq-layout,.quote-layout{grid-template-columns:1fr;gap:35px;} .intro-image{height:390px;} .intro-grid .intro-text{order:-1;}
  .steps{grid-template-columns:1fr;gap:25px;} .step{display:grid;grid-template-columns:48px 1fr;column-gap:14px;} .step-number{grid-row:1/3;} .step h3{margin:5px 0 10px;font-size:25px;} .step p{grid-column:2;}
  .section-heading{display:block;} .section-heading .text-link{margin-top:0;} .gallery-grid{grid-template-columns:1fr;gap:30px;} .experience-card .image-wrap{aspect-ratio:4/4.3;} .gallery-tabs{gap:4px;} .moments-grid{grid-template-columns:1fr 1fr;gap:10px 22px;} .moment h3{font-size:24px;}
- .photobox-band{grid-template-columns:1fr;} .photobox-band img{height:350px;} .photobox-content{padding:55px 7%;} .photobox-content h2{font-size:41px;}
  .packages{grid-template-columns:1fr;gap:18px;} .package{padding:30px;} .quote-form{gap:20px 14px;} .footer-top,.footer-bottom{flex-direction:column;} .footer-links{gap:20px;} .site-footer{padding:40px 7% 24px;}
 }
 @media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto;} *,*::before,*::after{animation:none!important;transition:none!important;} }
