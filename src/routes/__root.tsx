@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+﻿import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
@@ -86,12 +86,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "Pillangó Élmény – Egy pillanat. Örök emlék." },
       { property: "og:description", content: "Személyre szabott mechanikus pillangóélmények esküvőkre és különleges eseményekre Magyarországon." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://pillangoelmeny.hu/" },
-      { property: "og:image", content: "https://pillangoelmeny.hu/img/sfLo2bFCO1AhAckfBW85sqZ1hpkJeRB7PuK3esgf.jpg" },
+      { property: "og:url", content: "https://www.pillangoelmeny.hu/" },
+      { property: "og:image", content: "https://www.pillangoelmeny.hu/img/sfLo2bFCO1AhAckfBW85sqZ1hpkJeRB7PuK3esgf.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Pillangó Élmény – Egy pillanat. Örök emlék." },
       { name: "twitter:description", content: "Személyre szabott mechanikus pillangóélmények esküvőkre és különleges eseményekre Magyarországon." },
-      { name: "twitter:image", content: "https://pillangoelmeny.hu/img/sfLo2bFCO1AhAckfBW85sqZ1hpkJeRB7PuK3esgf.jpg" },
+      { name: "twitter:image", content: "https://www.pillangoelmeny.hu/img/sfLo2bFCO1AhAckfBW85sqZ1hpkJeRB7PuK3esgf.jpg" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

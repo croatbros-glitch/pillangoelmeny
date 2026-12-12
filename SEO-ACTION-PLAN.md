@@ -1,4 +1,4 @@
-# SEO Akcióterv – Pillangó Élmény
+﻿# SEO Akcióterv – Pillangó Élmény
 
 ## Cél
 

@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, Link } from "@tanstack/react-router";
 import { Brand } from "@/components/wedding/brand";
 
 export const Route = createFileRoute("/adatkezeles")({
@@ -10,9 +10,9 @@ export const Route = createFileRoute("/adatkezeles")({
       { property: "og:title", content: "Adatkezelési tájékoztató | Pillangó Élmény" },
       { property: "og:description", content: "Tudnivalók az ajánlatkérés során megadott személyes adatokról." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://pillangoelmeny.hu/adatkezeles" },
+      { property: "og:url", content: "https://www.pillangoelmeny.hu/adatkezeles" },
     ],
-    links: [{ rel: "canonical", href: "https://pillangoelmeny.hu/adatkezeles" }],
+    links: [{ rel: "canonical", href: "https://www.pillangoelmeny.hu/adatkezeles" }],
   }),
   component: Privacy,
 });

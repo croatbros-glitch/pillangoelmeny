@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Heart, MapPin, Menu, Play, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -38,11 +38,11 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Esküvői pillangóélmények | Pillangó Élmény" },
       { property: "og:description", content: "Egyedi mechanikus pillangóélmények esküvőkre és különleges eseményekre Magyarországon." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://pillangoelmeny.hu/" },
-      { property: "og:image", content: "https://pillangoelmeny.hu/img/sfLo2bFCO1AhAckfBW85sqZ1hpkJeRB7PuK3esgf.jpg" },
+      { property: "og:url", content: "https://www.pillangoelmeny.hu/" },
+      { property: "og:image", content: "https://www.pillangoelmeny.hu/img/sfLo2bFCO1AhAckfBW85sqZ1hpkJeRB7PuK3esgf.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://pillangoelmeny.hu/" }],
+    links: [{ rel: "canonical", href: "https://www.pillangoelmeny.hu/" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -50,8 +50,8 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "ProfessionalService",
           name: "Pillangó Élmény",
-          url: "https://pillangoelmeny.hu/",
-          image: "https://pillangoelmeny.hu/img/sfLo2bFCO1AhAckfBW85sqZ1hpkJeRB7PuK3esgf.jpg",
+          url: "https://www.pillangoelmeny.hu/",
+          image: "https://www.pillangoelmeny.hu/img/sfLo2bFCO1AhAckfBW85sqZ1hpkJeRB7PuK3esgf.jpg",
           email: "pillangoelmeny@gmail.com",
           areaServed: { "@type": "Country", name: "Magyarország" },
           description: "Személyre szabott mechanikus pillangóélmények esküvőkre és különleges eseményekre Magyarországon.",
@@ -109,7 +109,7 @@ function Index() {
   return <>
     <header className="site-header"><Brand /><nav className="desktop-nav" aria-label="Fő navigáció">{navigation.map((item) => <a key={item.id} href={`#${item.id}`}>{item.label}</a>)}<Button variant="wedding" onClick={() => quote("header")}>Ajánlatot kérek <ArrowUpRight /></Button></nav><Button className="md:hidden" variant="ghost" size="icon" aria-label={menuOpen ? "Menü bezárása" : "Menü megnyitása"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>{menuOpen && <nav className="mobile-nav" aria-label="Mobil navigáció">{navigation.map((item) => <a key={item.id} href={`#${item.id}`} onClick={() => setMenuOpen(false)}>{item.label}</a>)}<Button variant="wedding" onClick={() => quote("mobile-menu")}>Ajánlatot kérek <ArrowUpRight /></Button></nav>}</header>
     <main>
-      <section className="hero" aria-label="Pillangó Élmény – esküvői pillangók"><video className="hero-image" autoPlay muted loop playsInline poster={media.hero} preload="metadata"><source src={media.videos[0]} type="video/mp4" /></video><div className="hero-content"><p className="eyebrow">Pillangó Élmény · Esküvői varázslat</p><h1>Varázsoljatok életre<br /><em>egy pillanatot.</em></h1><p className="hero-copy">Repülő pillangók, amelyek különlegessé teszik<br className="hidden sm:block" /> az esküvőtök legszebb pillanatait.</p><div className="hero-actions"><Button variant="wedding" onClick={() => quote("hero")}>Ajánlatot kérek <ArrowUpRight /></Button><Button variant="heroLink" asChild><a href="#hogyan-mukodik"><span className="flex size-8 items-center justify-center rounded-full border border-hero-foreground/40"><Play className="size-3" /></span>Megnézem, hogyan működik</a></Button></div></div><div className="hero-foot"><span>Különleges esküvők. Felejthetetlen emlékek.</span><a href="#az-elmeny" aria-label="Tovább az élményhez"><span className="hidden sm:inline">Fedezzétek fel</span><ArrowDown className="size-4" /></a></div></section>
+      <section className="hero" aria-label="Pillangó Élmény – esküvői pillangók"><video className="hero-image" autoPlay muted loop playsInline poster={media.hero} preload="metadata"><source src={media.videos[0]} type="video/mp4" /></video><div className="hero-content"><p className="eyebrow">Pillangó Élmény · Esküvői varázslat</p><h1>Varázsoljatok életre<br /><em>egy pillanatot.</em></h1><p className="hero-copy">Repülő pillangók, amelyek különlegessé teszik<br className="hidden sm:block" /> az esküvőtök legszebb pillanatait.</p><div className="hero-actions"><Button variant="wedding" onClick={() => quote("hero")}>Ajánlatot kérek <ArrowUpRight /></Button><Button variant="heroLink" asChild><a href="#pillanatok"><span className="flex size-8 items-center justify-center rounded-full border border-hero-foreground/40"><Play className="size-3" /></span>Megnézem, hogyan működik</a></Button></div></div><div className="hero-foot"><span>Különleges esküvők. Felejthetetlen emlékek.</span><a href="#az-elmeny" aria-label="Tovább az élményhez"><span className="hidden sm:inline">Fedezzétek fel</span><ArrowDown className="size-4" /></a></div></section>
       <div className="trust-band"><span><Heart className="size-3 text-primary" /> Személyre szabott élmény</span><span><Sparkles className="size-3 text-primary" /> Nem mindennapi pillanatok</span><span><MapPin className="size-3 text-primary" /> Esküvők Magyarországon</span></div>
       <section className="section" id="az-elmeny"><div className="intro-grid"><div><video className="intro-image" src={media.videos[6]} muted loop autoPlay playsInline preload="metadata" aria-label="Esküvői pillangóvarázslattal teli, elegáns helyszín" /></div><div className="intro-text"><p className="section-label">Több mint látvány</p><h2>Nem mindennapi látvány.<br /><em>Felejthetetlen élmény.</em></h2><p className="body-copy">Vannak pillanatok, amelyekre évekkel később is ugyanazzal a mosollyal gondoltok vissza. Egy meglepetés. Egy közös lélegzetvétel. Valami, amire senki sem számított.</p><p className="body-copy mt-4">Élethű, repülő mechanikus pillangóink ezt az érzést hozzák el az esküvőtökre. Finom szárnymozgás, különleges jelenlét, és egy látvány, amely a fotókon is tovább él.</p><p className="body-copy mt-4">Minden élményt hozzátok és a helyszín lehetőségeihez igazítunk. Mert a ti történetetekből csak egy van.</p><a href="#pillanatok" className="text-link mt-6">Találjátok meg a ti pillanatotokat <ArrowUpRight className="size-4" /></a></div></div></section>
       <section className="section bg-secondary/40" id="hogyan-mukodik"><div className="center-title"><p className="section-label">Az elképzeléstől az élményig</p><h2>Ti megálmodjátok.<br /><em>Mi életre keltjük.</em></h2></div><div className="steps">{[{ title: "Megtervezzük a pillanatot.", copy: "Megismerjük az elképzeléseiteket, és a helyszínnel egyeztetve megtaláljuk az élmény tökéletes helyét az esküvőtökben." }, { title: "Megérkeznek a pillangók.", copy: "Az előzetesen egyeztetett terv és a technikai feltételek alapján előkészítjük a helyszíni pillangóélményt." }, { title: "Megszületik az emlék.", copy: "Ti megélitek a pillanatot. A vendégeitek rácsodálkoznak. Az élmény pedig veletek marad, jóval az utolsó tánc után is." }].map((step, index) => <div className="step" key={step.title}><span className="step-number">0{index + 1}</span><h3>{step.title}</h3><p className="body-copy">{step.copy}</p></div>)}</div></section>
