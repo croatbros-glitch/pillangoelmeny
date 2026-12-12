@@ -25,26 +25,60 @@ const media = {
     "/vid/vid_04.mp4",
     "/vid/vid_05.mp4",
     "/vid/vid_06.mp4",
+    "/vid/vid_07.mp4",
   ],
 };
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [
-    { title: "Pillangó Élmény – Repülő pillangók az esküvőtökre" },
-    { name: "description", content: "Varázslatos repülőpillangó-élmények esküvőkre Magyarországon. Személyre szabott pillanatok és pillangóshow. Kérjetek egyedi ajánlatot!" },
-    { property: "og:title", content: "Pillangó Élmény – Egy pillanat. Örök emlék." },
-    { property: "og:description", content: "Repülő pillangók, amelyek különlegessé teszik az esküvőtök legszebb pillanatait. Prémium élmények Magyarországon." },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+  head: () => ({
+    meta: [
+      { title: "Esküvői pillangóélmények, pillangóshow | Pillangó Élmény" },
+      { name: "description", content: "Személyre szabott mechanikus pillangóélmény esküvőkre Magyarországon: bevonulás, első tánc, gyűrűátadás és pillangóshow." },
+      { name: "keywords", content: "esküvői pillangóshow, repülő pillangók esküvőre, mechanikus pillangó élmény, esküvői különleges pillanat" },
+      { property: "og:title", content: "Esküvői pillangóélmények | Pillangó Élmény" },
+      { property: "og:description", content: "Egyedi mechanikus pillangóélmények esküvőkre és különleges eseményekre Magyarországon." },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://pillangoelmeny.hu/" },
+      { property: "og:image", content: "https://pillangoelmeny.hu/img/sfLo2bFCO1AhAckfBW85sqZ1hpkJeRB7PuK3esgf.jpg" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "https://pillangoelmeny.hu/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          name: "Pillangó Élmény",
+          url: "https://pillangoelmeny.hu/",
+          image: "https://pillangoelmeny.hu/img/sfLo2bFCO1AhAckfBW85sqZ1hpkJeRB7PuK3esgf.jpg",
+          email: "pillangoelmeny@gmail.com",
+          areaServed: { "@type": "Country", name: "Magyarország" },
+          description: "Személyre szabott mechanikus pillangóélmények esküvőkre és különleges eseményekre Magyarországon.",
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faq.map(([question, answer]) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
+        }),
+      },
+    ],
+  }),
   component: Index,
 });
 
-const navigation = [{ label: "Az élmény", id: "az-elmeny" }, { label: "Pillanatok", id: "pillanatok" }, { label: "Csomagok", id: "csomagok" }, { label: "Gyakori kérdések", id: "gyik" }];
+const navigation = [{ label: "Pillanatok", id: "pillanatok" }, { label: "Csomagok", id: "csomagok" }, { label: "Gyakori kérdések", id: "gyik" }];
 const experiences = [
+  { name: "Gyűrűátadás", image: media.ring, video: media.videos[4], description: "Egy apró részlet. Egy örök ígéret.", full: "A gyűrűátadás köré különleges vizuális pillanat tervezhető. A tényleges gyűrűszállítás nem alapfunkció: kizárólag külön technikai egyeztetés és megvalósíthatósági ellenőrzés után vállalható." },
   { name: "Menyasszonyi bevonulás", image: media.hero, video: media.videos[0], description: "Amikor minden tekintet rátok szegeződik.", full: "A bevonulás izgalmát finom, repülő pillangók kísérhetik. A tervezett útvonalat és a megvalósítás lehetőségeit a helyszínnel közösen egyeztetjük." },
   { name: "Első tánc", image: media.wedding, video: media.videos[2], description: "Egy tánc, amely csak a tiétek.", full: "Az első közös tánc romantikáját egy személyre szabott pillangós pillanat teheti még emlékezetesebbé. A zene, a tér és a technikai feltételek együtt alakítják az élményt." },
-  { name: "Gyűrűátadás", image: media.ring, video: media.videos[4], description: "Egy apró részlet. Egy örök ígéret.", full: "A gyűrűátadás köré különleges vizuális pillanat tervezhető. A tényleges gyűrűszállítás nem alapfunkció: kizárólag külön technikai egyeztetés és megvalósíthatósági ellenőrzés után vállalható." },
   { name: "Torta és ünnepi pillanatok", image: media.wedding, video: media.videos[3], description: "Édes pillanatok, egy csipetnyi varázslattal.", full: "A tortavágás vagy egy ünnepi köszöntő köré is tervezhetünk pillangóélményt. A produkció helyét és időzítését a terem adottságaihoz és az esküvő menetrendjéhez igazítjuk." },
   { name: "Pillangóshow", image: media.hero, video: media.videos[4], description: "Látvány, amelyre mindenki emlékezni fog.", full: "Egy különálló, egyeztetett látványpillanat az ünneplés során. A pillangók száma, a bemutató hossza és a koreográfia lehetőségei a rendelkezésre álló eszközöktől és a helyszíntől függenek." },
 ];
@@ -80,7 +114,7 @@ function Index() {
       <section className="section" id="az-elmeny"><div className="intro-grid"><div><video className="intro-image" src={media.videos[6]} muted loop autoPlay playsInline preload="metadata" aria-label="Esküvői pillangóvarázslattal teli, elegáns helyszín" /></div><div className="intro-text"><p className="section-label">Több mint látvány</p><h2>Nem mindennapi látvány.<br /><em>Felejthetetlen élmény.</em></h2><p className="body-copy">Vannak pillanatok, amelyekre évekkel később is ugyanazzal a mosollyal gondoltok vissza. Egy meglepetés. Egy közös lélegzetvétel. Valami, amire senki sem számított.</p><p className="body-copy mt-4">Élethű, repülő mechanikus pillangóink ezt az érzést hozzák el az esküvőtökre. Finom szárnymozgás, különleges jelenlét, és egy látvány, amely a fotókon is tovább él.</p><p className="body-copy mt-4">Minden élményt hozzátok és a helyszín lehetőségeihez igazítunk. Mert a ti történetetekből csak egy van.</p><a href="#pillanatok" className="text-link mt-6">Találjátok meg a ti pillanatotokat <ArrowUpRight className="size-4" /></a></div></div></section>
       <section className="section bg-secondary/40" id="hogyan-mukodik"><div className="center-title"><p className="section-label">Az elképzeléstől az élményig</p><h2>Ti megálmodjátok.<br /><em>Mi életre keltjük.</em></h2></div><div className="steps">{[{ title: "Megtervezzük a pillanatot.", copy: "Megismerjük az elképzeléseiteket, és a helyszínnel egyeztetve megtaláljuk az élmény tökéletes helyét az esküvőtökben." }, { title: "Megérkeznek a pillangók.", copy: "Az előzetesen egyeztetett terv és a technikai feltételek alapján előkészítjük a helyszíni pillangóélményt." }, { title: "Megszületik az emlék.", copy: "Ti megélitek a pillanatot. A vendégeitek rácsodálkoznak. Az élmény pedig veletek marad, jóval az utolsó tánc után is." }].map((step, index) => <div className="step" key={step.title}><span className="step-number">0{index + 1}</span><h3>{step.title}</h3><p className="body-copy">{step.copy}</p></div>)}</div></section>
       <section className="section" id="pillanatok"><div className="section-heading"><div><p className="section-label">A ti napotok. A ti varázslatotok.</p><h2>Minden pillanatban<br /><em>ott lehet a különleges.</em></h2></div><Button variant="link" onClick={() => setCategory(category === "Összes élmény" ? "Kiemelt pillanatok" : "Összes élmény")}>{category === "Összes élmény" ? "Kiemelt pillanatok" : "Összes élmény"}<ArrowUpRight /></Button></div><div className="gallery-tabs" aria-label="Élménykategóriák">{["Kiemelt pillanatok", ...experiences.map((item) => item.name)].map((name) => <Button key={name} variant={category === name ? "categoryActive" : "category"} aria-pressed={category === name} onClick={() => setCategory(name)}>{name}</Button>)}</div><div className="gallery-grid">{shown.map((item) => <Button key={item.name} variant="ghost" className="experience-card" onClick={() => setSelected(item)}><div className="image-wrap">{["Első tánc", "Gyűrűátadás"].includes(item.name) ? <video src={item.video} poster={item.image} muted loop autoPlay playsInline preload="metadata" aria-label={`${item.name} – esküvői látványvideó`} /> : <img src={item.image} alt={`${item.name} – esküvői látványkoncepció`} loading="lazy" />}<span className="image-arrow"><ArrowUpRight /></span></div><h3>{item.name}</h3><p>{item.description}</p></Button>)}</div><p className="gallery-note">A képek és videók illusztratív látványkoncepciók. Minden produkció helyszíni és technikai egyeztetés alapján valósítható meg.</p></section>
-      <section className="section bg-secondary/40"><div className="center-title"><p className="section-label">Finoman a napotokba szőve</p><h2>A nagy pillanatok.<br /><em>Egy kicsit másképp.</em></h2></div><div className="moments-grid">{experiences.map((item) => <div className="moment" key={item.name}><h3>{item.name}</h3><p className="body-copy">{item.description}</p></div>)}</div><p className="gallery-note text-center mt-8 text-[9px]">Az elképzelést a helyszín adottságaihoz és a technikai lehetőségekhez igazítjuk.</p></section>
+      <section className="section bg-secondary/40" id="finoman-a-napotokba-szove"><div className="center-title"><p className="section-label">Finoman a napotokba szőve</p><h2>A nagy pillanatok.<br /><em>Egy kicsit másképp.</em></h2></div><div className="moments-grid">{experiences.map((item) => <div className="moment" key={item.name}><h3>{item.name}</h3><p className="body-copy">{item.description}</p></div>)}</div><p className="gallery-note text-center mt-8 text-[9px]">Az elképzelést a helyszín adottságaihoz és a technikai lehetőségekhez igazítjuk.</p></section>
       <section className="section" id="csomagok"><div className="center-title"><p className="section-label">Élmények, rátok szabva</p><h2>Melyik lesz<br /><em>a ti pillanatotok?</em></h2><p className="body-copy">Egy finom meglepetés vagy egy teljes élménykoncepció.<br />Minden csomagot személyre szabunk.</p></div><div className="packages">{packages.map((pack, index) => <article key={pack.name} className={`package ${index === 1 ? "featured" : ""}`}><p className="package-tag">{pack.tag}</p><ButterflyMark className="size-9 text-primary mt-3" /><h3>{pack.name}</h3><p className="body-copy">{pack.text}</p><ul>{pack.items.map((item) => <li key={item}><Check className="size-3 shrink-0 text-primary mt-0.5" />{item}</li>)}</ul><p className="package-price">Egyedi ajánlat alapján</p><Button variant={index === 1 ? "wedding" : "outline"} onClick={() => quote(`package-${index}`, index === 0 ? "Butterfly Moment" : index === 1 ? "Butterfly Show" : "Premium Wedding Experience")}>Ajánlatot kérek <ArrowUpRight /></Button></article>)}</div><p className="gallery-note text-center">A csomagok pontos tartalmát és megvalósíthatóságát személyes egyeztetés után rögzítjük.</p></section>
       <section className="section bg-secondary/40" id="gyik"><div className="faq-layout"><div><p className="section-label">Jó tudni</p><h2>Kérdések,<br /><em>a varázslat előtt.</em></h2><p className="body-copy">Minden esküvő más. Szívesen átbeszéljük veletek a részleteket, hogy az élmény valóban a tiétek lehessen.</p><a className="text-link mt-5" href="mailto:pillangoelmeny@gmail.com">Kérdezzetek tőlünk <ArrowUpRight className="size-4" /></a></div><Accordion type="single" collapsible>{faq.map(([question, answer], index) => <AccordionItem key={index} value={`faq-${index}`}><AccordionTrigger className="text-[12px] py-5">{question}</AccordionTrigger><AccordionContent className="body-copy">{answer}</AccordionContent></AccordionItem>)}</Accordion></div></section>
       <section className="section" id="ajanlatkeres"><div className="quote-layout"><div><p className="section-label">Kezdjük egy beszélgetéssel</p><h2>Meséljetek<br /><em>a nagy napotokról.</em></h2><p className="body-copy">Ti hozzátok az álmot. Mi segítünk megtalálni benne azt az egy különleges pillanatot. Írjatok nekünk, és kérjetek kötelezettségmentes ajánlatot.</p><div className="mt-8 border-t border-border pt-6"><p className="section-label">Inkább e-mailt írnátok?</p><a className="text-[12px]" href="mailto:pillangoelmeny@gmail.com">pillangoelmeny@gmail.com <ArrowUpRight className="inline size-3 ml-1" /></a><p className="body-copy mt-5">Esküvők és különleges események<br />Magyarországon, egyedi egyeztetéssel.</p></div></div><QuoteForm experience={experience} onExperienceChange={setExperience} /></div></section>
