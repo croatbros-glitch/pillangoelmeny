@@ -60,6 +60,44 @@ export type Database = {
         }
         Relationships: []
       }
+      seo_checklists: {
+        Row: {
+          audit_url: string
+          checked: string[]
+          created_at: string
+          id: string
+          notes: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          audit_url?: string
+          checked?: string[]
+          created_at?: string
+          id?: string
+          notes?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          audit_url?: string
+          checked?: string[]
+          created_at?: string
+          id?: string
+          notes?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "seo_checklists_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
