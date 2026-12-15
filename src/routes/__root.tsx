@@ -6,10 +6,12 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 
+import { AnalyticsConsent } from "@/components/analytics-consent";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -126,11 +128,14 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const measurementId = import.meta.env["VITE_GA4_MEASUREMENT_ID"]?.trim() || "G-90YLZDZ7YC";
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <AnalyticsConsent measurementId={measurementId} pathname={pathname} />
     </QueryClientProvider>
   );
 }
