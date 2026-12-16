@@ -120,6 +120,13 @@ function Privacy() {
         és garanciáit ellenőrizni kell; ezek a tájékoztató véglegesítéséhez
         szükségesek.
       </p>
+      <p>
+        A méréshez Consent Mode v2 állapotokat használunk. Elutasítás előtt a
+        Google Analytics számára az adatokhoz és a tárhelyhez tartozó hozzájárulás
+        alapértelmezetten megtagadott, és csak cookieless mérési jelzések történhetnek.
+        Elfogadás után az elemzési tárolás engedélyezett. A módosítás bármikor
+        elvégezhető az alábbi gombbal.
+      </p>
 
       <h2>6. Az érintettek jogai</h2>
       <p>

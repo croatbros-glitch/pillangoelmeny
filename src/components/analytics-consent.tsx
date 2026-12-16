@@ -8,7 +8,6 @@ type Consent = "granted" | "denied" | null;
 type AnalyticsWindow = Window & {
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
-  [key: `ga-disable-${string}`]: unknown;
 };
 
 function readConsent(): Consent {
@@ -29,11 +28,21 @@ function clearAnalyticsCookies() {
   const domains = [undefined, location.hostname, `.${location.hostname}`, `.${location.hostname.replace(/^www\./, "")}`];
   for (const cookie of document.cookie.split(";")) {
     const name = cookie.trim().split("=")[0];
-    if (!/^_ga(?:_|$)/.test(name)) continue;
+    if (!name || !/^_ga(?:_|$)/.test(name)) continue;
     for (const domain of domains) {
       document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax${domain ? `; Domain=${domain}` : ""}`;
     }
   }
+}
+
+function consentState(granted: boolean) {
+  const state = granted ? "granted" : "denied";
+  return {
+    ad_storage: state,
+    ad_user_data: state,
+    ad_personalization: state,
+    analytics_storage: state,
+  };
 }
 
 export function AnalyticsConsent({ measurementId, pathname }: { measurementId: string; pathname: string }) {
@@ -58,25 +67,36 @@ export function AnalyticsConsent({ measurementId, pathname }: { measurementId: s
     function onStorage(event: StorageEvent) {
       if (event.key !== STORAGE_KEY && event.key !== null) return;
       const next = event.key === null ? null : event.newValue;
-      if (next !== "granted") {
-        (window as AnalyticsWindow)[`ga-disable-${measurementId}`] = true;
-        clearAnalyticsCookies();
-      }
+      if (next !== "granted") clearAnalyticsCookies();
       setConsent(next === "granted" || next === "denied" ? next : null);
       setEditing(false);
     }
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
-  }, [measurementId]);
+  }, []);
 
   useEffect(() => {
-    if (!enabled || !ready || consent !== "granted" || !publicPage) return;
+    if (!enabled || !ready || !publicPage) return;
     const analyticsWindow = window as AnalyticsWindow;
-    analyticsWindow[`ga-disable-${measurementId}`] = false;
     analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
     analyticsWindow.gtag = analyticsWindow.gtag || function () {
       analyticsWindow.dataLayer?.push(arguments);
     };
+
+    analyticsWindow.gtag("consent", "default", {
+      ...consentState(false),
+      wait_for_update: 500,
+    });
+    analyticsWindow.gtag("set", "ads_data_redaction", true);
+
+    if (!document.getElementById("pillango-ga4")) {
+      const script = document.createElement("script");
+      script.id = "pillango-ga4";
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+      document.head.appendChild(script);
+    }
+
     analyticsWindow.gtag("js", new Date());
     analyticsWindow.gtag("config", measurementId, {
       send_page_view: false,
@@ -85,20 +105,14 @@ export function AnalyticsConsent({ measurementId, pathname }: { measurementId: s
       page_location: `${location.origin}${pathname}`,
       page_referrer: "",
     });
-    if (!document.getElementById("pillango-ga4")) {
-      const script = document.createElement("script");
-      script.id = "pillango-ga4";
-      script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
-      document.head.appendChild(script);
-    }
     analyticsWindow.gtag("event", "page_view", {
       page_location: `${location.origin}${pathname}`,
       page_referrer: "",
     });
+
     const onConversion = (event: Event) => {
       const detail = (event as CustomEvent<{ event?: string }>).detail;
-      if (detail?.event === "quote_submitted") {
+      if (detail?.event === "quote_submitted" && readConsent() === "granted") {
         analyticsWindow.gtag?.("event", "generate_lead", {
           page_location: `${location.origin}${pathname}`,
           page_referrer: "",
@@ -106,18 +120,21 @@ export function AnalyticsConsent({ measurementId, pathname }: { measurementId: s
       }
     };
     window.addEventListener("pillango:conversion", onConversion);
-    return () => {
-      analyticsWindow[`ga-disable-${measurementId}`] = true;
-      window.removeEventListener("pillango:conversion", onConversion);
+    return () => window.removeEventListener("pillango:conversion", onConversion);
+  }, [enabled, measurementId, pathname, publicPage, ready]);
+
+  useEffect(() => {
+    if (!enabled || !ready || !publicPage || consent === null) return;
+    const analyticsWindow = window as AnalyticsWindow;
+    analyticsWindow.gtag = analyticsWindow.gtag || function () {
+      analyticsWindow.dataLayer?.push(arguments);
     };
-  }, [consent, enabled, measurementId, pathname, publicPage, ready]);
+    analyticsWindow.gtag("consent", "update", consentState(consent === "granted"));
+  }, [consent, enabled, publicPage, ready]);
 
   function choose(value: Exclude<Consent, null>) {
-    if (value === "denied") {
-      (window as AnalyticsWindow)[`ga-disable-${measurementId}`] = true;
-      clearAnalyticsCookies();
-    }
     try { localStorage.setItem(STORAGE_KEY, value); } catch { /* Choice remains in memory. */ }
+    if (value === "denied") clearAnalyticsCookies();
     setConsent(value);
     setEditing(false);
   }
@@ -128,7 +145,7 @@ export function AnalyticsConsent({ measurementId, pathname }: { measurementId: s
     <aside className="analytics-banner" aria-label="Analitikai sütik beállítása">
       <div>
         <strong>Segítesz jobbá tenni az oldalt?</strong>
-        <p>Hozzájárulásoddal Google Analytics segítségével mérjük az oldallátogatásokat és a sikeres ajánlatkérések számát. Az űrlap adatait nem küldjük el a méréshez. A döntésed később módosíthatod. <Link to="/adatkezeles">Adatkezelési tájékoztató</Link></p>
+        <p>Hozzájárulásoddal Google Analytics segítségével mérjük az oldallátogatásokat és a sikeres ajánlatkérések számát. Consent Mode működik: elutasításkor nem állítunk Analytics-sütiket, és a Google csak korlátozott, cookieless mérési jelzéseket kaphat. A döntésed később módosítható. <Link to="/adatkezeles">Adatkezelési tájékoztató</Link></p>
       </div>
       <div className="analytics-actions">
         <button type="button" onClick={() => choose("denied")}>Elutasítom</button>

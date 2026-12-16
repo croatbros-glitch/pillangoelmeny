@@ -16,4 +16,8 @@
 5. Teszteld az elutasítást, elfogadást, visszavonást, illetve egy sikeres és egy sikertelen ajánlatkérést. Ne használj éles személyes adatot a tesztben. A visszavonás a korábban elküldött adatokat nem törli a Google rendszeréből.
 6. Az Adminisztrálás / Adatbeállítások / Adatmegőrzés alatt ellenőrizd az eseményadatok megőrzési idejét és az „Új felhasználói tevékenység esetén visszaállítás” kapcsolót. A Google szerint ez a beállítás nem minden összesített standard jelentésre vonatkozik. A tényleges beállításokat a tájékoztatóban is pontosítani kell.
 
+## Consent Mode v2
+
+A webhelyben fejlett (advanced) Consent Mode v2 működik a saját hozzájárulási bannerhez csatlakoztatva. A Google tag minden nyilvános oldalon betöltődik, de induláskor az `ad_storage`, `ad_user_data`, `ad_personalization` és `analytics_storage` állapotok megtagadtottak. Elfogadáskor és elutasításkor a banner `consent/update` parancsot küld; elutasításkor nem állítunk Analytics-sütiket, és az adatredukció engedélyezett. A választás az elsődleges tárolóban (`pillango:analytics-consent`) marad, és az adatkezelési oldalon módosítható.
+
 A hibás, nem üres azonosító esetén az analitika inaktív. A mért konverziók száma a hozzájárulás miatt nem egyezik feltétlenül az összes beérkezett ajánlatkéréssel. Élesítés előtt ellenőrizni kell a Google-szerződéses feltételeket, az adattovábbítást, az adatmegőrzést és az adatkezelési tájékoztatót.

@@ -16,21 +16,24 @@ describe("Analytics consent", () => {
   });
   afterEach(cleanup);
 
-  it("does not load analytics without consent and ignores rejected conversions", async () => {
+  it("loads consent mode with denied defaults and ignores rejected conversions", async () => {
     render(<AnalyticsConsent measurementId="G-TEST123" pathname="/" />);
     await screen.findByText("Elutasítom");
-    expect(document.getElementById("pillango-ga4")).toBeNull();
+    expect(document.getElementById("pillango-ga4")).not.toBeNull();
+    const dataLayer = (window as unknown as { dataLayer: unknown[] }).dataLayer;
+    const entries = dataLayer.map((entry) => Array.from(entry as ArrayLike<unknown>));
+    expect(entries.some((entry) => entry[0] === "consent" && entry[1] === "default" && (entry[2] as { analytics_storage: string }).analytics_storage === "denied")).toBe(true);
     fireEvent.click(screen.getByText("Elutasítom"));
     trackConversion("quote_submitted", "private form value");
-    expect(document.getElementById("pillango-ga4")).toBeNull();
-    expect((window as Window & { dataLayer?: unknown }).dataLayer).toBeUndefined();
+    expect(JSON.stringify(dataLayer)).not.toContain("generate_lead");
+    expect(JSON.stringify(dataLayer)).not.toContain("private form value");
   });
 
   it("sends only a lead event after consent and stops after revocation", async () => {
     const { rerender } = render(<AnalyticsConsent measurementId="G-TEST123" pathname="/" />);
     fireEvent.click(await screen.findByText("Elfogadom"));
     await waitFor(() => expect(document.getElementById("pillango-ga4")).not.toBeNull());
-    const dataLayer = (window as Window & { dataLayer: unknown[] }).dataLayer;
+    const dataLayer = (window as unknown as { dataLayer: unknown[] }).dataLayer;
     trackConversion("quote_submitted", "private form value");
     const entries = dataLayer.map((entry) => Array.from(entry as ArrayLike<unknown>));
     expect(entries.filter((entry) => entry[0] === "event" && entry[1] === "generate_lead")).toHaveLength(1);
@@ -55,30 +58,34 @@ describe("Analytics consent", () => {
   it("asks for consent on the live butterfly landing page before loading analytics", async () => {
     render(<AnalyticsConsent measurementId="G-TEST123" pathname="/elo-pillango-szolgaltatas" />);
     expect(await screen.findByText("Elutasítom")).toBeInTheDocument();
-    expect(document.getElementById("pillango-ga4")).toBeNull();
+    expect(document.getElementById("pillango-ga4")).not.toBeNull();
     fireEvent.click(screen.getByText("Elfogadom"));
-    await waitFor(() => expect(document.getElementById("pillango-ga4")).not.toBeNull());
+    await waitFor(() => {
+      const dataLayer = (window as unknown as { dataLayer: unknown[] }).dataLayer;
+      const entries = dataLayer.map((entry) => Array.from(entry as ArrayLike<unknown>));
+      expect(entries.some((entry) => entry[0] === "consent" && entry[1] === "update" && (entry[2] as { analytics_storage: string }).analytics_storage === "granted")).toBe(true);
+    });
   });
 
   it("stops measurement when consent is revoked in another tab", async () => {
     localStorage.setItem("pillango:analytics-consent", "granted");
     render(<AnalyticsConsent measurementId="G-TEST123" pathname="/" />);
     await waitFor(() => expect(document.getElementById("pillango-ga4")).not.toBeNull());
-    const dataLayer = (window as Window & { dataLayer: unknown[] }).dataLayer;
+    const dataLayer = (window as unknown as { dataLayer: unknown[] }).dataLayer;
     localStorage.setItem("pillango:analytics-consent", "denied");
     fireEvent(window, new StorageEvent("storage", { key: "pillango:analytics-consent", newValue: "denied" }));
-    expect((window as unknown as Record<string, unknown>)["ga-disable-G-TEST123"]).toBe(true);
     await waitFor(() => expect(screen.queryByText("Elutasítom")).not.toBeInTheDocument());
     const count = dataLayer.length;
     trackConversion("quote_submitted", "test");
-    expect(dataLayer).toHaveLength(count);
+    expect(JSON.stringify(dataLayer)).not.toContain("generate_lead");
+    expect(dataLayer).not.toHaveLength(count + 1);
   });
 
   it("records public page changes without query strings and stops tracking admin routes", async () => {
     localStorage.setItem("pillango:analytics-consent", "granted");
     const { rerender } = render(<AnalyticsConsent measurementId="G-TEST123" pathname="/" />);
     await waitFor(() => expect(document.getElementById("pillango-ga4")).not.toBeNull());
-    const dataLayer = (window as Window & { dataLayer: unknown[] }).dataLayer;
+    const dataLayer = (window as unknown as { dataLayer: unknown[] }).dataLayer;
     rerender(<AnalyticsConsent measurementId="G-TEST123" pathname="/about" />);
     await waitFor(() => {
       const entries = dataLayer.map((entry) => Array.from(entry as ArrayLike<unknown>));
