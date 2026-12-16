@@ -105,19 +105,34 @@
 .moments-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px 40px; }
 .moment { padding:22px 0; border-top:1px solid var(--border); }
 .moment h3 { font-size:26px; margin-bottom:12px; }
-.packages { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
-.package-compare-wrap { margin-bottom:24px; overflow-x:auto; }
-.package-compare { width:100%; border-collapse:collapse; font-size:11px; }
-.package-compare th,.package-compare td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
-.package-compare th { background:var(--secondary); color:var(--foreground); }
-.package { position:relative; border:1px solid var(--border); padding:36px 30px; background:var(--card); border-radius:4px; display:flex; flex-direction:column; }
+.packages { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:24px; }
+.package { position:relative; min-width:0; border:1px solid var(--border); padding:36px 30px; background:var(--card); border-radius:4px; display:flex; flex-direction:column; }
 .package.featured { border-color:var(--primary); background:var(--secondary); }
 .package-tag { font-size:8px; letter-spacing:1.6px; color:var(--primary); text-transform:uppercase; min-height:20px; }
-.package h3 { font-size:31px; line-height:1.1; margin:14px 0; }
+.package h3 { font-size:31px; line-height:1.1; margin:14px 0; overflow-wrap:anywhere; }
+.package button { max-width:100%; min-height:36px; height:auto; white-space:normal; text-align:center; }
 .package ul { display:grid; gap:14px; font-size:11px; margin:26px 0 30px; list-style:none; }
 .package li { display:flex; gap:9px; align-items:flex-start; }
 .package-note { font-size:10px; line-height:1.7; color:var(--muted-foreground); margin:0 0 14px; }
 .package-price { font-family:var(--font-display); font-size:22px; margin-top:auto; margin-bottom:24px; }
+.live-butterfly-section { padding:0 8% 85px; }
+.live-butterfly-card { display:grid; grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr); max-width:1100px; margin:auto; background:var(--secondary); border:1px solid var(--border); }
+.live-butterfly-figure { margin:0; min-width:0; }
+.live-butterfly-figure img { width:100%; height:230px; object-fit:cover; }
+.live-butterfly-figure figcaption { padding:7px 12px; font-size:8px; line-height:1.5; color:var(--muted-foreground); }
+.live-butterfly-figure figcaption a { text-decoration:underline; }
+.live-butterfly-copy { align-self:center; padding:32px 9%; min-width:0; }
+.live-butterfly-copy .section-label { margin-bottom:10px; }
+.live-butterfly-copy h2 { font-size:37px; line-height:1.1; margin:0 0 14px; }
+.live-butterfly-note { margin:10px 0 20px; font-size:10px; line-height:1.7; color:var(--muted-foreground); }
+.live-butterfly-cta { height:auto; min-height:43px; padding:10px 14px; white-space:normal; text-align:center; line-height:1.5; }
+.live-butterfly-page { max-width:850px; margin:auto; padding:70px 24px; }
+.live-butterfly-page-content { max-width:660px; margin:75px auto 30px; }
+.live-butterfly-page h1 { font-size:clamp(38px, 7vw, 58px); line-height:1.08; margin:0 0 24px; }
+.live-butterfly-page .body-copy { margin:0 0 16px; font-size:13px; }
+.live-butterfly-notice { margin:28px 0 12px; padding:18px 20px; border-left:2px solid var(--primary); background:var(--secondary); font-size:12px; line-height:1.7; }
+.live-butterfly-page .live-butterfly-cta { margin:12px 0 18px; }
+.live-butterfly-page .text-link { display:flex; width:fit-content; margin-top:18px; }
 .faq-layout { display:grid; grid-template-columns:1fr 1.5fr; gap:10%; }
 .quote-layout { display:grid; grid-template-columns:1fr 1.5fr; gap:10%; }
 .quote-form { display:grid; grid-template-columns:1fr 1fr; gap:23px 20px; }
@@ -149,14 +164,15 @@
 .analytics-banner p { margin:8px 0 0; font-size:11px; line-height:1.7; color:var(--muted-foreground); }
 .analytics-banner a { color:var(--foreground); text-decoration:underline; }
 .analytics-actions { display:flex; gap:8px; flex-shrink:0; }
-.analytics-actions button,.analytics-settings { cursor:pointer; padding:10px 14px; border:1px solid var(--primary); background:var(--card); color:var(--foreground); font-size:10px; }
+.analytics-actions button { cursor:pointer; padding:10px 14px; border:1px solid var(--primary); background:var(--card); color:var(--foreground); font-size:10px; }
 .analytics-actions button:last-child { background:var(--primary); color:var(--primary-foreground); }
-.analytics-settings { position:fixed; z-index:80; bottom:8px; right:8px; box-shadow:var(--shadow-editorial); }
+.analytics-preferences { cursor:pointer; margin:12px 0; color:var(--foreground); text-decoration:underline; font-size:13px; }
 @media(max-width:767px) { .analytics-banner { left:12px; right:12px; bottom:12px; flex-direction:column; align-items:stretch; gap:14px; padding:18px; } .analytics-actions button { flex:1; } }
 .about-page section { margin-top: 20px; }
 .about-toc { display:grid; gap:8px; margin-top:18px; font-size:12px; }
 .about-toc a { color:var(--foreground); text-decoration:none; }
 .about-toc a:hover { color:var(--primary); }
+.about-table-wrap { max-width:100%; overflow-x:auto; }
 .about-page table { width:100%; border-collapse:collapse; margin-top:12px; font-size:12px; }
 .about-page th,.about-page td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
 .about-page th { font-weight:600; color:var(--foreground); background:var(--secondary); }
@@ -165,6 +181,7 @@
 @media(min-width:1600px) { .hero-content { padding-left:max(8%,calc((100vw - 1380px)/2)); } }
 @media(max-width:1000px) { .desktop-nav {gap:18px;} .section {padding:75px 6%;} .hero h1 {font-size:64px;} .intro-grid {gap:6%;} .intro-image {height:430px;} .photobox-content {padding:55px 10%;} .package {padding:28px 22px;} }
 @media(max-width:767px) {
+ .live-butterfly-section{padding:0 7% 55px;} .live-butterfly-card{grid-template-columns:1fr;} .live-butterfly-figure img{height:auto;aspect-ratio:3/2;} .live-butterfly-copy{padding:28px 22px 32px;} .live-butterfly-copy h2{font-size:32px;} .live-butterfly-cta{max-width:100%;} .live-butterfly-page{padding:40px 24px;} .live-butterfly-page-content{margin:55px auto 20px;}
  .site-header {height:76px;padding:0 6%;} .brand-name{font-size:25px;} .brand-tag{font-size:7px;} .butterfly-mark{width:35px;}
  .desktop-nav{display:none;} .hero{height:calc(86svh - 76px);min-height:550px;max-height:760px;}
  .hero-image{object-position:63% center;} .hero::after{background:linear-gradient(90deg,var(--hero-shade),var(--hero-shade));}

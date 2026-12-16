@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { AnalyticsConsent } from "@/components/analytics-consent";
+import { AnalyticsConsent, AnalyticsSettingsButton } from "@/components/analytics-consent";
 import { trackConversion } from "@/lib/conversion";
 
 vi.mock("@tanstack/react-router", () => ({
@@ -27,7 +27,7 @@ describe("Analytics consent", () => {
   });
 
   it("sends only a lead event after consent and stops after revocation", async () => {
-    render(<AnalyticsConsent measurementId="G-TEST123" pathname="/" />);
+    const { rerender } = render(<AnalyticsConsent measurementId="G-TEST123" pathname="/" />);
     fireEvent.click(await screen.findByText("Elfogadom"));
     await waitFor(() => expect(document.getElementById("pillango-ga4")).not.toBeNull());
     const dataLayer = (window as Window & { dataLayer: unknown[] }).dataLayer;
@@ -35,7 +35,10 @@ describe("Analytics consent", () => {
     const entries = dataLayer.map((entry) => Array.from(entry as ArrayLike<unknown>));
     expect(entries.filter((entry) => entry[0] === "event" && entry[1] === "generate_lead")).toHaveLength(1);
     expect(JSON.stringify(entries)).not.toContain("private form value");
-    fireEvent.click(screen.getByText("Mérési beállítások"));
+    expect(screen.queryByText("Mérési beállítások")).not.toBeInTheDocument();
+    expect(screen.queryByText("Analitikai hozzájárulás módosítása")).not.toBeInTheDocument();
+    rerender(<><AnalyticsSettingsButton /><AnalyticsConsent measurementId="G-TEST123" pathname="/adatkezeles" /></>);
+    fireEvent.click(screen.getByText("Analitikai hozzájárulás módosítása"));
     fireEvent.click(screen.getByText("Elutasítom"));
     const count = dataLayer.length;
     trackConversion("quote_submitted", "private form value");
@@ -49,16 +52,23 @@ describe("Analytics consent", () => {
     expect(document.getElementById("pillango-ga4")).toBeNull();
   });
 
+  it("asks for consent on the live butterfly landing page before loading analytics", async () => {
+    render(<AnalyticsConsent measurementId="G-TEST123" pathname="/elo-pillango-szolgaltatas" />);
+    expect(await screen.findByText("Elutasítom")).toBeInTheDocument();
+    expect(document.getElementById("pillango-ga4")).toBeNull();
+    fireEvent.click(screen.getByText("Elfogadom"));
+    await waitFor(() => expect(document.getElementById("pillango-ga4")).not.toBeNull());
+  });
+
   it("stops measurement when consent is revoked in another tab", async () => {
     localStorage.setItem("pillango:analytics-consent", "granted");
     render(<AnalyticsConsent measurementId="G-TEST123" pathname="/" />);
-    await screen.findByText("Mérési beállítások");
     await waitFor(() => expect(document.getElementById("pillango-ga4")).not.toBeNull());
     const dataLayer = (window as Window & { dataLayer: unknown[] }).dataLayer;
     localStorage.setItem("pillango:analytics-consent", "denied");
     fireEvent(window, new StorageEvent("storage", { key: "pillango:analytics-consent", newValue: "denied" }));
     expect((window as unknown as Record<string, unknown>)["ga-disable-G-TEST123"]).toBe(true);
-    await waitFor(() => expect(screen.getByText("Mérési beállítások")).toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText("Elutasítom")).not.toBeInTheDocument());
     const count = dataLayer.length;
     trackConversion("quote_submitted", "test");
     expect(dataLayer).toHaveLength(count);

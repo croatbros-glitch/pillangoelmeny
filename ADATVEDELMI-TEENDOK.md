@@ -4,7 +4,7 @@ Ez a dokumentum operatív segítség, nem minősül jogi megfelelőségi igazol�
 
 ## Szolgáltatók és adattovábbítás
 
-- A tulajdonos tájékoztatása szerint a Supabase adatbázis régiója West EU (Írország). Ellenőrizni kell még a szerződésre érvényes adatfeldolgozási feltételeket, alfeldolgozókat, mentések és támogatás helyét, valamint az esetleges EGT-n kívüli adattovábbítás jogalapját és garanciáit. Az adatbázis régiója önmagában nem bizonyítja, hogy minden feldolgozás az EGT-ben történik.
+- A tulajdonos tájékoztatása szerint a Supabase adatbázis régiója West EU (Írország), és az adatbázishoz nincs EGT-n kívüli hozzáférés. Ellenőrizni kell még a szerződésre érvényes adatfeldolgozási feltételeket, alfeldolgozókat, mentések és támogatás helyét, valamint a szolgáltatók esetleges EGT-n kívüli adattovábbításának jogalapját és garanciáit. Az adatbázis régiója önmagában nem bizonyítja, hogy minden feldolgozás az EGT-ben történik.
 - A Google Analytics, a Google Fonts és a Gmail, valamint a Vercel esetében is ellenőrizd a tényleges szerződő szolgáltatót, adatfeldolgozási feltételeket, megőrzést, alfeldolgozókat és az esetleges adattovábbítási garanciákat. Ne feltételezd a tanúsítás vagy a szerződési feltételek érvényességét ellenőrzés nélkül.
 - A tájékoztatóban rögzítsd az ellenőrzött címzetteket, országokat, garanciákat és hozzáférésük módját. A Google Fonts már az oldal betöltésekor külső kapcsolatot hoz létre.
 - Hivatkozások: https://supabase.com/legal/customer-resources/data-processing-addendum és https://support.google.com/analytics/answer/12017362 és https://support.google.com/analytics/answer/7667196

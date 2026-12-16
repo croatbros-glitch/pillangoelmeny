@@ -1,5 +1,6 @@
 ﻿import { createFileRoute, Link } from "@tanstack/react-router";
 import { Brand } from "@/components/wedding/brand";
+import { AnalyticsSettingsButton } from "@/components/analytics-consent";
 
 export const Route = createFileRoute("/adatkezeles")({
   head: () => ({
@@ -11,6 +12,11 @@ export const Route = createFileRoute("/adatkezeles")({
       { property: "og:description", content: "Tudnivalók az ajánlatkérés során megadott személyes adatokról." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.pillangoelmeny.hu/adatkezeles" },
+      { property: "og:image", content: "https://www.pillangoelmeny.hu/img/sfLo2bFCO1AhAckfBW85sqZ1hpkJeRB7PuK3esgf.jpg" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Adatkezelési tájékoztató | Pillangó Élmény" },
+      { name: "twitter:description", content: "Tudnivalók az ajánlatkérés során megadott személyes adatokról." },
+      { name: "twitter:image", content: "https://www.pillangoelmeny.hu/img/sfLo2bFCO1AhAckfBW85sqZ1hpkJeRB7PuK3esgf.jpg" },
     ],
     links: [{ rel: "canonical", href: "https://www.pillangoelmeny.hu/adatkezeles" }],
   }),
@@ -82,9 +88,9 @@ function Privacy() {
       </p>
       <p>
         A Supabase-adatbázis tárolási régiója Nyugat-Európa (Írország).
-        Az esetleges EGT-n kívüli hozzáférés, adattovábbítás és annak megfelelő
-        garanciái ellenőrzés alatt állnak; ezeket az adatokat a tájékoztatóban
-        az ellenőrzést követően pontosítjuk.
+        Az adatbázishoz EGT-n kívülről nem történik hozzáférés. A szolgáltatók
+        esetleges EGT-n kívüli adattovábbításának részleteit és garanciáit
+        külön ellenőrizzük.
       </p>
 
       <h2>5. Sütik és mérés</h2>
@@ -94,12 +100,13 @@ function Privacy() {
         bekezdés a) pont). A Google mérési sütiket és azonosítókat használhat
         az oldallátogatások és a sikeres ajánlatkérések számának mérésére.
         A méréshez nem küldjük el az űrlap adatait. A döntésedet a böngészőben
-        tároljuk, és azt a „Mérési beállítások” gombbal bármikor módosíthatod;
+        tároljuk, és azt az alábbi gombbal bármikor módosíthatod;
         a visszavonás nem érinti a korábbi adatkezelés jogszerűségét. A Google
         adatkezeléséről a <a href="https://policies.google.com/privacy" className="underline" target="_blank" rel="noreferrer">Google adatvédelmi tájékoztatója</a> ad további információt.
         Az adminisztrátori bejelentkezés a munkamenet fenntartásához külön
         böngészőbeli tárolást használhat.
       </p>
+      <AnalyticsSettingsButton />
       <p>
         A Google Analytics a hozzájárulás alapján mérési azonosítókat és
         eszközhasználati adatokat kezelhet; ez nem jelenti azt, hogy az adatok

@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdatkezelesRouteImport } from './routes/adatkezeles'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as EloPillangoSzolgaltatasRouteImport } from './routes/elo-pillango-szolgaltatas'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EloPillangoSzolgaltatasRoute = EloPillangoSzolgaltatasRouteImport.update({
+  id: '/elo-pillango-szolgaltatas',
+  path: '/elo-pillango-szolgaltatas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/adatkezeles': typeof AdatkezelesRoute
   '/admin': typeof AdminRoute
+  '/elo-pillango-szolgaltatas': typeof EloPillangoSzolgaltatasRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/adatkezeles': typeof AdatkezelesRoute
   '/admin': typeof AdminRoute
+  '/elo-pillango-szolgaltatas': typeof EloPillangoSzolgaltatasRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,21 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/adatkezeles': typeof AdatkezelesRoute
   '/admin': typeof AdminRoute
+  '/elo-pillango-szolgaltatas': typeof EloPillangoSzolgaltatasRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/adatkezeles' | '/admin'
+  fullPaths:
+    '/' | '/about' | '/adatkezeles' | '/admin' | '/elo-pillango-szolgaltatas'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/adatkezeles' | '/admin'
-  id: '__root__' | '/' | '/about' | '/adatkezeles' | '/admin'
+  to: '/' | '/about' | '/adatkezeles' | '/admin' | '/elo-pillango-szolgaltatas'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/adatkezeles'
+    | '/admin'
+    | '/elo-pillango-szolgaltatas'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +83,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdatkezelesRoute: typeof AdatkezelesRoute
   AdminRoute: typeof AdminRoute
+  EloPillangoSzolgaltatasRoute: typeof EloPillangoSzolgaltatasRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +116,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/elo-pillango-szolgaltatas': {
+      id: '/elo-pillango-szolgaltatas'
+      path: '/elo-pillango-szolgaltatas'
+      fullPath: '/elo-pillango-szolgaltatas'
+      preLoaderRoute: typeof EloPillangoSzolgaltatasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +131,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdatkezelesRoute: AdatkezelesRoute,
   AdminRoute: AdminRoute,
+  EloPillangoSzolgaltatasRoute: EloPillangoSzolgaltatasRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

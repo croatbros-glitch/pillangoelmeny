@@ -30,7 +30,7 @@ Példák:
 
 - Publikus kezdőárak
 - Előzetes helyszíni egyeztetés
-- Jogi háttér: Orvexa Kft.
+- Jogi háttér: Orvexa Technologies Kft.
 
 ### 1.3 "Hogyan működik" szekció
 

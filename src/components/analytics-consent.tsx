@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 
 const STORAGE_KEY = "pillango:analytics-consent";
+const OPEN_SETTINGS_EVENT = "pillango:open-analytics-settings";
+export const analyticsMeasurementId = import.meta.env["VITE_GA4_MEASUREMENT_ID"]?.trim() || "G-90YLZDZ7YC";
 type Consent = "granted" | "denied" | null;
 type AnalyticsWindow = Window & {
   dataLayer?: unknown[];
@@ -16,6 +18,11 @@ function readConsent(): Consent {
   } catch {
     return null;
   }
+}
+
+export function AnalyticsSettingsButton() {
+  if (!/^G-[A-Z0-9]+$/i.test(analyticsMeasurementId)) return null;
+  return <button type="button" className="analytics-preferences" onClick={() => window.dispatchEvent(new Event(OPEN_SETTINGS_EVENT))}>Analitikai hozzájárulás módosítása</button>;
 }
 
 function clearAnalyticsCookies() {
@@ -34,11 +41,17 @@ export function AnalyticsConsent({ measurementId, pathname }: { measurementId: s
   const [ready, setReady] = useState(false);
   const [editing, setEditing] = useState(false);
   const enabled = /^G-[A-Z0-9]+$/i.test(measurementId);
-  const publicPage = ["/", "/about", "/adatkezeles"].includes(pathname);
+  const publicPage = ["/", "/about", "/adatkezeles", "/elo-pillango-szolgaltatas"].includes(pathname);
 
   useEffect(() => {
     setConsent(readConsent());
     setReady(true);
+  }, []);
+
+  useEffect(() => {
+    function openSettings() { setEditing(true); }
+    window.addEventListener(OPEN_SETTINGS_EVENT, openSettings);
+    return () => window.removeEventListener(OPEN_SETTINGS_EVENT, openSettings);
   }, []);
 
   useEffect(() => {
@@ -110,9 +123,7 @@ export function AnalyticsConsent({ measurementId, pathname }: { measurementId: s
   }
 
   if (!enabled || !ready || !publicPage) return null;
-  if (consent && !editing) {
-    return <button type="button" className="analytics-settings" onClick={() => setEditing(true)}>Mérési beállítások</button>;
-  }
+  if (consent && !editing) return null;
   return (
     <aside className="analytics-banner" aria-label="Analitikai sütik beállítása">
       <div>
